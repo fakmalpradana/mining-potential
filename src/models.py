@@ -14,11 +14,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.dummy import DummyClassifier, DummyRegressor
-from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
-from sklearn.inspection import permutation_importance
-from sklearn.linear_model import LogisticRegression, RidgeCV
-from sklearn.metrics import accuracy_score, f1_score, mean_squared_error, r2_score
+
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.ensemble import RandomForestRegressor, RandomForestClassifier
+from sklearn.tree import DecisionTreeRegressor, DecisionTreeClassifier
+from sklearn.cluster import KMeans
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -63,17 +63,21 @@ def _make_model(model: str, task: str):
     if task == "reg":
         options = {
             "rf": lambda: RandomForestRegressor(n_estimators=500, n_jobs=-1, random_state=RANDOM_STATE),
-            "ridge": lambda: make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 3, 13))),
-            "dummy": lambda: DummyRegressor(strategy="mean"),
+            "ridge": lambda: LinearRegression(),
+            "dummy": lambda: DecisionTreeRegressor(random_state=RANDOM_STATE),
         }
     elif task == "clf":
         options = {
             "rf": lambda: RandomForestClassifier(n_estimators=500, n_jobs=-1, random_state=RANDOM_STATE),
             "mlr": lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)),
-            "dummy": lambda: DummyClassifier(strategy="most_frequent"),
+            "dummy": lambda: DecisionTreeClassifier(random_state=RANDOM_STATE),
+        }
+    elif task == "cluster":
+        options = {
+            "kmeans": lambda: KMeans(n_clusters=5, random_state=RANDOM_STATE),
         }
     else:
-        raise ValueError("task must be 'reg' or 'clf'")
+        raise ValueError("task must be 'reg' or 'clf' or 'cluster'")
     if model not in options:
         raise ValueError(f"model '{model}' is not available for task '{task}': choose from {sorted(options)}")
     return options[model]()
@@ -88,8 +92,8 @@ def fit_evaluate(df: pd.DataFrame, target: str, features: list[str], model: str,
         for soil sites, ``sample_id``.
     target : name of the target column, for example ``as_log`` or ``rock_class``.
     features : ``FEATURES`` or ``FEATURES_FULL`` (or a subset for ablations).
-    model : ``rf``, ``ridge``, ``mlr`` or ``dummy``.
-    task : ``reg`` (regression) or ``clf`` (classification).
+    model : ``rf``, ``ridge``, ``mlr``, ``dummy`` or ``kmeans``.
+    task : ``reg`` (regression) or ``clf`` (classification) or ``cluster`` (clustering).
 
     Returns
     -------
