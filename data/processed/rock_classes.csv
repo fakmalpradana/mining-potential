@@ -1,0 +1,10 @@
+rock_class,rock_name,original_units,n_points
+0,Basalt and other volcanic rocks,"BA, LAVA, AND, TULA, AGG, LATU, PYRR",49553
+1,Mafic and intermediate intrusions,"MCGB, GB, LMPY, DI",3374
+2,Felsic igneous rocks,"GD, GN, RY, FELS, TO, GNGP, QFP",10340
+3,Coarse siliciclastic rocks,"SDST, COSD, SCAR, SCON, SDBR, CONG, BRSS",57450
+4,Fine siliciclastic rocks,"MDST, ARGL, ARSE, SLMDST",9163
+5,Carbonate rocks,"LMST, ARLMST, LMMD",11882
+6,Mixed sedimentary rocks,"AROCLS, SDSM, SDAR, MDLM, SARL, LMAR, LMAS, CHSA, LSMD, STMD, MDCO, ARSD, DLAR, MDSA, SDLM",30255
+7,Metamorphic rocks,"PSSP, PSPE, PSAMM, PSEP, MBAR, MLTU, QZITE, SEPITE",27009
+8,"Clay, lignite and bauxite-clay","CLLI, BUXCLY",5146
