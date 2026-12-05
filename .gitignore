@@ -1,5 +1,7 @@
 # Data lives on the shared Drive, not in git (see data/README.md)
 data/raw/*
+data/mock/*
+data/processed/*
 !data/raw/README.md
 data/**/*.tif
 data/**/*.tiff
@@ -26,3 +28,7 @@ Thumbs.db
 .vscode/
 .idea/
 ~$*
+
+# Local only
+_backup_before_refactor/
+*.pptx
