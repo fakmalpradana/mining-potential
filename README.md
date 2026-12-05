@@ -56,6 +56,7 @@ Download instructions: [`data/raw/README.md`](data/raw/README.md).
 | `notebooks/gavin_01_geophysical_features.ipynb` | Geophysical rasters to 250 m features |
 | `notebooks/gavin_02_bedrock_classification.ipynb` | Bedrock classification from geophysics |
 | `notebooks/lanbai-Copy1.ipynb`, `notebooks/lanbai-Copy1 (1).ipynb` | Soil geochemistry, k-means and PCA |
+| `main-combine.ipynb` | All team notebooks combined in the order of the presentation |
 | `main.ipynb` | Report appendix, assembled at the end |
 
 ## Team and responsibilities
@@ -81,6 +82,7 @@ mining-potential/
 │   └── check_contract.py   checks a hand-over file against the data contract
 ├── scripts/                scripts that build the geochemistry and GIS layers
 ├── notebooks/              analysis notebooks (see the table above)
+├── main-combine.ipynb      team notebooks combined in presentation order
 ├── main.ipynb              report appendix
 ├── figures/                report figures; figures/slides holds presentation figures
 ├── report/                 report sections, one file per member
