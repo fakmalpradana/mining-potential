@@ -1,0 +1,82 @@
+mapped_class,mapped_name,predicted_class,predicted_name,n_cells,percentage
+0,Basalt and other volcanic rocks,0,Basalt and other volcanic rocks,42370,85.50440942021675
+0,Basalt and other volcanic rocks,1,Mafic and intermediate intrusions,876,1.7678041692733033
+0,Basalt and other volcanic rocks,2,Felsic igneous rocks,197,0.39755413395758077
+0,Basalt and other volcanic rocks,3,Coarse siliciclastic rocks,200,0.40360825782495513
+0,Basalt and other volcanic rocks,4,Fine siliciclastic rocks,611,1.2330232276552378
+0,Basalt and other volcanic rocks,5,Carbonate rocks,54,0.10897422961273788
+0,Basalt and other volcanic rocks,6,Mixed sedimentary rocks,612,1.2350412689443626
+0,Basalt and other volcanic rocks,7,Metamorphic rocks,882,1.7799124170080518
+0,Basalt and other volcanic rocks,8,"Clay, lignite and bauxite-clay",3751,7.569672875507033
+1,Mafic and intermediate intrusions,0,Basalt and other volcanic rocks,196,5.809128630705394
+1,Mafic and intermediate intrusions,1,Mafic and intermediate intrusions,1525,45.19857735625371
+1,Mafic and intermediate intrusions,2,Felsic igneous rocks,457,13.544754001185536
+1,Mafic and intermediate intrusions,3,Coarse siliciclastic rocks,450,13.337285121517487
+1,Mafic and intermediate intrusions,4,Fine siliciclastic rocks,128,3.793716656787196
+1,Mafic and intermediate intrusions,5,Carbonate rocks,163,4.831061055127446
+1,Mafic and intermediate intrusions,6,Mixed sedimentary rocks,168,4.979253112033195
+1,Mafic and intermediate intrusions,7,Metamorphic rocks,239,7.083580320094843
+1,Mafic and intermediate intrusions,8,"Clay, lignite and bauxite-clay",48,1.4226437462951986
+2,Felsic igneous rocks,0,Basalt and other volcanic rocks,338,3.2688588007736943
+2,Felsic igneous rocks,1,Mafic and intermediate intrusions,941,9.100580270793037
+2,Felsic igneous rocks,2,Felsic igneous rocks,7101,68.67504835589942
+2,Felsic igneous rocks,3,Coarse siliciclastic rocks,1183,11.44100580270793
+2,Felsic igneous rocks,4,Fine siliciclastic rocks,67,0.6479690522243713
+2,Felsic igneous rocks,5,Carbonate rocks,27,0.2611218568665377
+2,Felsic igneous rocks,6,Mixed sedimentary rocks,41,0.3965183752417795
+2,Felsic igneous rocks,7,Metamorphic rocks,642,6.20889748549323
+2,Felsic igneous rocks,8,"Clay, lignite and bauxite-clay",0,0.0
+3,Coarse siliciclastic rocks,0,Basalt and other volcanic rocks,581,1.0113141862489121
+3,Coarse siliciclastic rocks,1,Mafic and intermediate intrusions,1903,3.312445604873803
+3,Coarse siliciclastic rocks,2,Felsic igneous rocks,3537,6.1566579634464755
+3,Coarse siliciclastic rocks,3,Coarse siliciclastic rocks,35674,62.09573542210618
+3,Coarse siliciclastic rocks,4,Fine siliciclastic rocks,2145,3.733681462140992
+3,Coarse siliciclastic rocks,5,Carbonate rocks,1266,2.2036553524804177
+3,Coarse siliciclastic rocks,6,Mixed sedimentary rocks,7078,12.320278503046127
+3,Coarse siliciclastic rocks,7,Metamorphic rocks,4599,8.005221932114882
+3,Coarse siliciclastic rocks,8,"Clay, lignite and bauxite-clay",667,1.1610095735422106
+4,Fine siliciclastic rocks,0,Basalt and other volcanic rocks,351,3.8306231583542507
+4,Fine siliciclastic rocks,1,Mafic and intermediate intrusions,232,2.531921859652952
+4,Fine siliciclastic rocks,2,Felsic igneous rocks,57,0.6220670086216306
+4,Fine siliciclastic rocks,3,Coarse siliciclastic rocks,1302,14.209320091673034
+4,Fine siliciclastic rocks,4,Fine siliciclastic rocks,2525,27.55647713630907
+4,Fine siliciclastic rocks,5,Carbonate rocks,955,10.422350758485212
+4,Fine siliciclastic rocks,6,Mixed sedimentary rocks,2865,31.267052275455637
+4,Fine siliciclastic rocks,7,Metamorphic rocks,144,1.5715377059914875
+4,Fine siliciclastic rocks,8,"Clay, lignite and bauxite-clay",732,7.988650005456728
+5,Carbonate rocks,0,Basalt and other volcanic rocks,136,1.14458845312237
+5,Carbonate rocks,1,Mafic and intermediate intrusions,116,0.976266621780845
+5,Carbonate rocks,2,Felsic igneous rocks,37,0.3113953879818212
+5,Carbonate rocks,3,Coarse siliciclastic rocks,846,7.120013465746506
+5,Carbonate rocks,4,Fine siliciclastic rocks,1029,8.66015822252146
+5,Carbonate rocks,5,Carbonate rocks,4783,40.2541659653257
+5,Carbonate rocks,6,Mixed sedimentary rocks,3034,25.53442181450934
+5,Carbonate rocks,7,Metamorphic rocks,1898,15.973741794310722
+5,Carbonate rocks,8,"Clay, lignite and bauxite-clay",3,0.025248274701228746
+6,Mixed sedimentary rocks,0,Basalt and other volcanic rocks,1553,5.133035861841018
+6,Mixed sedimentary rocks,1,Mafic and intermediate intrusions,794,2.624359609981821
+6,Mixed sedimentary rocks,2,Felsic igneous rocks,41,0.13551479094364569
+6,Mixed sedimentary rocks,3,Coarse siliciclastic rocks,2311,7.638406874896711
+6,Mixed sedimentary rocks,4,Fine siliciclastic rocks,5037,16.6484878532474
+6,Mixed sedimentary rocks,5,Carbonate rocks,5460,18.0466038671294
+6,Mixed sedimentary rocks,6,Mixed sedimentary rocks,13833,45.72136836886465
+6,Mixed sedimentary rocks,7,Metamorphic rocks,706,2.3334985952735083
+6,Mixed sedimentary rocks,8,"Clay, lignite and bauxite-clay",520,1.7187241778218474
+7,Metamorphic rocks,0,Basalt and other volcanic rocks,703,2.602836091673146
+7,Metamorphic rocks,1,Mafic and intermediate intrusions,1406,5.205672183346292
+7,Metamorphic rocks,2,Felsic igneous rocks,418,1.5476322707245733
+7,Metamorphic rocks,3,Coarse siliciclastic rocks,2474,9.159909659743048
+7,Metamorphic rocks,4,Fine siliciclastic rocks,547,2.025250842311822
+7,Metamorphic rocks,5,Carbonate rocks,630,2.332555814728424
+7,Metamorphic rocks,6,Mixed sedimentary rocks,866,3.206338627864786
+7,Metamorphic rocks,7,Metamorphic rocks,19926,73.77540819726758
+7,Metamorphic rocks,8,"Clay, lignite and bauxite-clay",39,0.144396312340331
+8,"Clay, lignite and bauxite-clay",0,Basalt and other volcanic rocks,1228,23.863194714341233
+8,"Clay, lignite and bauxite-clay",1,Mafic and intermediate intrusions,3,0.0582977069568597
+8,"Clay, lignite and bauxite-clay",2,Felsic igneous rocks,0,0.0
+8,"Clay, lignite and bauxite-clay",3,Coarse siliciclastic rocks,43,0.8356004663816555
+8,"Clay, lignite and bauxite-clay",4,Fine siliciclastic rocks,200,3.8865137971239796
+8,"Clay, lignite and bauxite-clay",5,Carbonate rocks,1,0.0194325689856199
+8,"Clay, lignite and bauxite-clay",6,Mixed sedimentary rocks,16,0.3109211037699184
+8,"Clay, lignite and bauxite-clay",7,Metamorphic rocks,2,0.0388651379712398
+8,"Clay, lignite and bauxite-clay",8,"Clay, lignite and bauxite-clay",3653,70.98717450446948

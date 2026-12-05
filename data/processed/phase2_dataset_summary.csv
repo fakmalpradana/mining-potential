@@ -1,0 +1,24 @@
+metric,value
+CRS,EPSG:29902
+Grid resolution (m),250
+Grid width,712
+Grid height,574
+Upper-left easting (m),188500
+Upper-left northing (m),453250
+Study-area cells,226431
+Source predictors,9
+Derived predictors,4
+Total predictors,13
+Original RCS codes,57
+Geological classes,9
+Invalid polygons repaired,4
+Conflicting sample IDs excluded,26
+Candidate soil sites,6842
+Native valid conductivity pixels,13194227
+Native negative conductivity pixels,120859
+Native negative conductivity (%),0.9159990956650965
+Grid observations,204172
+Soil observations,6454
+Grid columns,20
+Soil columns,18
+Largest/smallest grid class ratio,17.027267338470658

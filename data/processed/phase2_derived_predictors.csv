@@ -1,0 +1,5 @@
+Derived predictor,Method and purpose
+mag_hgrad,Horizontal gradient magnitude; highlights lateral magnetic contrasts.
+mag_vd1,Fourier radial-wavenumber operator; enhances shorter wavelengths.
+k_eth,Potassium / equivalent thorium; relative radioelement composition.
+eu_eth,Equivalent uranium / equivalent thorium; relative radioelement composition.
