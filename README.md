@@ -3,53 +3,60 @@
 **EARTH 5014 Machine Learning Applications to Earth System Problems (2026–27), Option D**
 Team: Hyatma, Gavin, Lanbai, Akmal (coordinator)
 
-We map gold and other mineral potential in Northern Ireland from the Tellus airborne geophysics and soil geochemistry surveys, using a streamlined machine-learning workflow. Presentation on **4 December 2026**; report (1,200 ± 20% words + notebook appendix) due **17 December 2026**.
+We map gold prospectivity in Northern Ireland from the Tellus airborne geophysics and soil geochemistry surveys, using a streamlined machine-learning workflow. Presentation given on **4 December 2026**; report (1,200 ± 20% words + notebook appendix) due **17 December 2026**.
 
 ## Project summary
 
-A Random Forest learns how airborne measurements (magnetics, radiometrics, conductivity, gravity) relate to arsenic and gold concentrations in soil samples. The trained model then predicts concentrations for every 250 m grid cell, and the highest predictions form the mineral potential map. The Curraghinalt–Cavanacaw gold deposit area is hidden during training to test whether the model still flags it. The same pipeline is repeated for Cu, Zn, Ni, Cr, Pt and Pd to see which metals airborne data can predict, and whether that is only because they follow rock type.
+Can Tellus geochemistry and geophysics, with lithology, separate ground near known gold from distal ground in areas the model has never seen, and which geological signals carry it?
 
-This is an ML applications project: geology is the context, ML is the subject. Three messages run through the work:
-
-1. Random validation on spatial data gives over-optimistic scores, so every model uses **spatial block cross-validation** (10–20 km blocks, 5 folds).
-2. A complex model is only worth using if it **beats a simple baseline**, and the margin is reported.
-3. A high score can come from a **shortcut** (for example Ni following the basalt map), so ablations and interpretation separate signal from shortcut.
+Each soil site is labelled by its distance to the nearest of 62 known gold occurrences (GSNI, to 2000): within 1 km is positive (84 sites), beyond 5 km is background (5,616 sites), and the 1–5 km ring (733 sites) is left out because glacial transport smeared the soil signal. A random forest and a logistic regression are compared on 10 km spatial blocks (5 folds), so every score is on unseen ground.
 
 ### Research questions
 
-1. **RQ1** How accurately can airborne geophysics classify the mapped bedrock units?
-2. **RQ2** How well can arsenic and gold be predicted at locations the model has never seen?
-3. **RQ3** Does a model trained without the deposit area still rank that area as high potential?
-4. **RQ4** Which elements can be predicted from the air, and is that only because they follow rock type?
+1. **RQ1** How well does a non-linear random forest rank held-out ground compared with a linear logistic regression?
+2. **RQ2** Which layers drive the prediction of gold prospectivity?
+
+### Main results
+
+| Result | Value |
+| --- | --- |
+| PR-AUC, mean of 5 spatial folds | RF 0.35 vs LR 0.16 (random 0.015) |
+| Final RF (18 features), out-of-fold | ROC-AUC 0.92, PR-AUC 0.22 |
+| Known gold sites in the top 10% of ranked sites | 75% (63 of 84), precision 11% |
+| Top drivers (permutation importance) | gravity, rock class, magnetics (TMI), K, conductivity |
+
+At this survey scale the model recognises the host terrane (Dalradian metamorphic rocks in the north-west), not the veins and faults that control the gold. The map is a screening layer for follow-up sampling, not a drill-target list.
+
+### Exploratory analyses
+
+- **Rock type from geophysics** (Gavin): a random forest classifies bedrock from the airborne data on 20 km spatial blocks.
+- **Soil geochemistry** (Lanbai): k-means and PCA on surface and deep soil pathfinder elements.
+- **Soil arsenic regression** (Akmal, first pass): random vs spatial cross-validation, ablations and a hidden-deposit test.
 
 ### Data
 
 | Dataset | Use |
 | --- | --- |
-| Tellus airborne geophysics (magnetics, radiometrics, EM) | Model features |
-| Tellus rural soil geochemistry (aqua regia, fire assay) | Targets: As, Au and other elements |
-| GSNI 1:250k bedrock geology and faults | Rock-type labels, distance to faults |
-| EIGEN-6C4 global gravity model (ICGEM) | Regional gravity feature |
+| Tellus airborne geophysics (magnetics, radiometrics, EM) | Features |
+| Tellus rural soil geochemistry (aqua regia, near-total, fire assay) | Features and exploratory analysis |
+| GSNI mineral occurrences (to 2000) | Gold labels |
+| GSNI 1:250k bedrock geology and faults | Rock class, distance to faults |
+| OSNI 50 m DTM | Elevation and slope |
+| EIGEN-6C4 global gravity model (ICGEM) | Regional Bouguer gravity |
 
 Download instructions: [`data/raw/README.md`](data/raw/README.md).
 
-### Models
+### Notebooks
 
-| Model | Role |
+| Notebook | Content |
 | --- | --- |
-| Random Forest regressor | Core model: predicts element concentrations, produces the potential map |
-| Random Forest classifier | Classifies rock type to test whether the features carry geological signal |
-| Ridge regression | Linear baseline for regression |
-| Multinomial logistic regression | Linear baseline for rock classification |
-| Dummy (mean / majority class) | Lower bound for every score |
-| PCA | Summarises correlated geophysical features |
-| k-means | Unsupervised groups, compared with the geology map (ARI) |
-
-### Final outputs
-
-- Mineral potential map on a 250 m grid (`potential_as.tif`, Figure 4)
-- Hidden-deposit test, model scores vs baselines, per-element predictability (Figures 1–5)
-- 10-minute presentation and 1,200-word report with this repo's `main.ipynb` as the appendix
+| `notebooks/akmal_gold_prospectivity.ipynb` | Gold labels, LR vs RF, feature pruning, prospectivity map, confusion matrix |
+| `notebooks/akmal_decision.ipynb` | Spatial blocks and folds, soil arsenic models, ablations, hidden-deposit test |
+| `notebooks/akmal.ipynb` | Working notebook for the core model |
+| `notebooks/gavin_01_geophysical_features.ipynb` | Geophysical rasters to 250 m features |
+| `notebooks/gavin_02_bedrock_classification.ipynb` | Bedrock classification from geophysics |
+| `notebooks/lanbai-Copy1.ipynb`, `notebooks/lanbai-Copy1 (1).ipynb` | Soil geochemistry, k-means and PCA |
+| `main.ipynb` | Report appendix, assembled at the end |
 
 ## Team and responsibilities
 
@@ -68,15 +75,16 @@ The full plan, task board and deadlines are in [`docs/Option_D_Work_Plan.docx`](
 mining-potential/
 ├── data/
 │   ├── raw/                raw downloads (on Drive, git-ignored)
-│   └── processed/          hand-over files named as in the data contract
+│   └── processed/          hand-over files; large rasters and tables stay on Drive
 ├── src/
-│   ├── models.py           shared model functions (interface locked 24 Nov)
+│   ├── models.py           shared model functions
 │   └── check_contract.py   checks a hand-over file against the data contract
-├── notebooks/              one working notebook per member
-├── main.ipynb              main notebook, sections 01–08, assembled by Akmal
-├── figures/                Figures 1–5 (PNG, 300 dpi) + source CSVs
+├── scripts/                scripts that build the geochemistry and GIS layers
+├── notebooks/              analysis notebooks (see the table above)
+├── main.ipynb              report appendix
+├── figures/                report figures; figures/slides holds presentation figures
 ├── report/                 report sections, one file per member
-├── docs/                   work plan, personal guides, flowchart
+├── docs/                   work plan, personal guides, flowchart, notes
 └── tests/                  unit tests run by CI
 ```
 
@@ -120,7 +128,7 @@ grid_pred = predict_grid(df, "as_log", FEATURES_FULL, grid_df, model="rf")   # c
 to_raster(grid_pred, "y_pred", "data/processed/potential_as_band1.tif")
 ```
 
-`df` must contain the feature columns, the target and a `fold` column (from `sample_folds.parquet` or `grid_folds.parquet`). Models: `rf`, `ridge`, `dummy` for `task="reg"`; `rf`, `mlr`, `dummy` for `task="clf"`.
+`df` must contain the feature columns, the target and a `fold` column (from `sample_folds.parquet` or `grid_folds.parquet`). Models: `lr` (linear or logistic regression), `dt` (decision tree) and `rf` (random forest) for both `task="reg"` and `task="clf"`; k-means through `fit_kmeans` and `kmeans_ari`.
 
 ## Continuous integration
 
