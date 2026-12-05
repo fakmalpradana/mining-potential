@@ -23,7 +23,7 @@ jobs:
       - name: Lint (ruff)
         run: ruff check src tests
 
-      - name: Notebooks are valid and have no outputs
+      - name: Notebooks are valid
         run: python tests/check_notebooks.py
 
       - name: Unit tests (models.py interface, contract checker)

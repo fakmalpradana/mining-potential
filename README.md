@@ -111,7 +111,7 @@ Then copy the data you need from the shared Drive into `data/raw/` and `data/pro
    ```bash
    python src/check_contract.py data/processed/<file>
    ```
-5. **Clear notebook outputs** before committing (Jupyter: Edit → Clear All Outputs).
+5. **Notebook outputs may be committed**, so results stay visible for the report appendix.
 6. **Report in the team chat** with `[DONE #<task number>] <file> → <recipient>` and update the task board. Blocked? Tell Akmal at least one day before the deadline.
 
 ### Using the shared model functions
@@ -137,7 +137,7 @@ Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/
 | Step | What it checks |
 | --- | --- |
 | Lint | `ruff check src tests` |
-| Notebooks | every `.ipynb` is valid and has no committed outputs |
+| Notebooks | every `.ipynb` is valid JSON |
 | Unit tests | the locked `models.py` interface and the contract checker still behave as agreed |
 | Data contract | every committed hand-over file in `data/processed/` matches Section 9 |
 

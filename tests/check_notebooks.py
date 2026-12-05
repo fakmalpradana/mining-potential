@@ -1,8 +1,7 @@
-"""Fail if any notebook is invalid JSON or still contains cell outputs.
+"""Fail if any notebook is invalid JSON.
 
-Clear outputs before you commit (Jupyter: Edit -> Clear All Outputs), so
-diffs stay small and merges do not conflict. The final PDF export is made
-from a fresh run of main.ipynb, not from committed outputs.
+Cell outputs are allowed: the notebooks keep their results for the report
+appendix.
 """
 
 import sys
@@ -21,8 +20,6 @@ for path in sorted(ROOT.rglob("*.ipynb")):
     except Exception as exc:  # noqa: BLE001
         bad.append(f"{path.relative_to(ROOT)}: invalid notebook ({exc})")
         continue
-    if any(c.get("outputs") for c in nb.cells if c.cell_type == "code"):
-        bad.append(f"{path.relative_to(ROOT)}: has cell outputs, clear them before committing")
 
 for line in bad:
     print(line)
